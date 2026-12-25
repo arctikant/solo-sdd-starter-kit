@@ -1,0 +1,4 @@
+# Cold storage & personal scratchpad — excluded from default rg/fd scans.
+# Still tracked by git, visible in Obsidian, and readable via direct path or `rg --no-ignore`.
+archive/
+notes/

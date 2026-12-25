@@ -1,0 +1,14 @@
+# Optional local Obsidian vault config & cache
+.obsidian/
+
+# OS and Editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# Python cache
+__pycache__/
+*.pyc
