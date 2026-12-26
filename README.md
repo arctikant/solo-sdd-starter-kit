@@ -1,9 +1,9 @@
 # SDD Knowledge Base
 
-Central Spec-Driven Development (SDD) knowledge base covering architecture, specifications, decisions, and agent workflows across your application repositories.
+Central Spec-Driven Development (SDD) knowledge base covering architecture, specifications, decisions, and agent workflows across your application repositories. Inspired by best-in-class agent skills and modern agentic SDLC practices across the open-source community, adapted for lean solo development.
 
 * **SDD Process**: [SDD Lifecycle Workflow (`WORKFLOW.md`)](./WORKFLOW.md)
-* **Bootstrap Status**: *Template (Unconfigured)* — run `python3 docs/scripts/bootstrap.py` from your workspace root, then invoke `sdd-init` in your AI agent
+* **Bootstrap Status**: *Template (Unconfigured — includes worked `example_*` spec & ADR)* — run `python3 docs/scripts/bootstrap.py` from your workspace root, then invoke `sdd-init` in your AI agent
 
 ---
 
@@ -20,7 +20,7 @@ Router table for **Tier 1** task-scoped reading. Each spec tracks *current* arch
 
 | Spec | Domain | Read when touching... | ADRs |
 | :--- | :--- | :--- | :--- |
-| *(None yet — run `sdd-init` or copy `specs/template.md`)* | — | — | — |
+| [Plan Entitlements & Usage Quotas *(Example)*](./specs/example_usage_quotas.md) | `billing` | `backend/app/billing/`, `frontend/src/features/billing/` | [0001](./adrs/0001-example-usage-counters-and-soft-locks.md) |
 
 ---
 
@@ -30,7 +30,7 @@ Immutable, append-only logs capturing permanent trade-offs and *why* a design wa
 
 | ADR | Decision | Domain |
 | :--- | :--- | :--- |
-| *(None yet)* | — | — |
+| [0001 *(Example)*](./adrs/0001-example-usage-counters-and-soft-locks.md) | Period-Keyed Usage Counters & Non-Destructive Downgrade Soft-Locks | `billing` |
 
 ---
 
@@ -74,9 +74,9 @@ python3 docs/scripts/bootstrap.py
 Run sdd-init
 ```
 
-`sdd-init` inspects your workspace, confirms project profile and optional UI Design Layer (`templates/ui/`), optionally drafts or patches `<repo>/AGENTS.md` and `DESIGN.md`, tailors `README.md` / `AGENTS.md` / `WORKFLOW.md`, removes one-time bootstrap scaffolding (`templates/`, `.agents/skills/sdd-init/`, and `scripts/bootstrap.py` in single-monorepos), and validates everything with `check_docs.py`.
+`sdd-init` inspects your workspace, confirms project profile and optional UI Design Layer (`templates/ui/`), optionally drafts or patches `<repo>/AGENTS.md` and `DESIGN.md`, tailors `README.md` / `AGENTS.md` / `WORKFLOW.md`, removes one-time bootstrap scaffolding (`templates/`, worked `example_*` spec/ADR, `.agents/skills/sdd-init/`, and `scripts/bootstrap.py` in single-monorepos), and validates everything with `check_docs.py`.
 
-*(Manual fallback without running the script: run `ln -s docs/AGENTS.md AGENTS.md && ln -s docs/.agents .agents` in the workspace root before invoking `sdd-init`.)*
+*(Manual fallback without `sdd-init`: run `python3 docs/scripts/bootstrap.py --clean-examples` to create symlinks, remove the showcase `example_*` spec/ADR, and reset the `README.md` router tables — or run `ln -s docs/AGENTS.md AGENTS.md && ln -s docs/.agents .agents` in the workspace root before invoking `sdd-init`.)*
 
 ### 2. Component `<repo>/AGENTS.md` Contract
 

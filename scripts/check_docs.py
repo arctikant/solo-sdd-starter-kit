@@ -292,6 +292,7 @@ def check_specs(
         if spec.name == "template.md":
             continue
 
+        is_worked_example = spec.name.startswith("example_")
         rel = spec.relative_to(docs_root)
         text = spec.read_text()
         line_count = len(text.splitlines())
@@ -320,7 +321,7 @@ def check_specs(
             or not all(isinstance(cp, str) and cp for cp in code_paths)
         ):
             errors.append(f"{rel}: frontmatter missing non-empty 'code_paths' list")
-        elif ws_root is not None:
+        elif ws_root is not None and not is_worked_example:
             for cp in code_paths:
                 assert isinstance(cp, str)
                 if not (ws_root / cp).exists():
@@ -339,7 +340,7 @@ def check_specs(
                 if not isinstance(adr_id, str) or not re.fullmatch(r"\d{4}", adr_id) or adr_id not in adr_ids:
                     errors.append(f"{rel}: frontmatter references unknown ADR ID '{adr_id}'")
 
-        if ws_root is not None and backtick_path_re is not None and status != "draft":
+        if ws_root is not None and backtick_path_re is not None and status != "draft" and not is_worked_example:
             for lineno, line in strip_fenced_blocks(text):
                 for match in backtick_path_re.finditer(line):
                     candidate = normalize_code_path(match.group(1))

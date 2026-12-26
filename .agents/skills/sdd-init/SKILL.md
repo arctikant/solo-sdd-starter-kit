@@ -25,6 +25,7 @@ Run this skill **once** when setting up a new project from the SDD starter kit. 
    * For each multi-component code directory, check whether `<dir>/AGENTS.md` already exists, and if so, whether it already contains:
      * A depth-accurate SDD workspace pointer to `<ws_root>/AGENTS.md` and `<ws_root>/docs/README.md`.
      * Explicit **Inner-Loop** (single targeted test) and **Full-Gate** (lint, format, typecheck, full tests, migrations if applicable) verification commands.
+   * Note that any starter `docs/specs/example_*.md` and `docs/adrs/*-example-*.md` files are worked showcase examples to be removed in Phase 5 — do **not** treat their sample `billing` paths as real project domains.
 3. **Inspect UI / styling surfaces** *(when any frontend, web, mobile, or client directory exists)*:
    * Locate styling/token entry points (CSS custom properties, Tailwind `@theme` / config, theme store, font declarations), declared icon library, and shared UI primitive / layout directories (`components/ui/`, `layouts/`, etc.).
 
@@ -103,11 +104,12 @@ Use your interactive question tool if available; if unavailable or suppressed, o
 Keep every link portable (workspace-relative backticks for code paths, relative Markdown links inside `docs/`, **never** `file://` URIs).
 
 1. **`docs/README.md`**:
-   * Set `# <Project Name> Knowledge Base` and update the intro line to name the configured code roots.
+   * Set `# <Project Name> Knowledge Base` and update the intro paragraph to name the configured code roots (dropping the starter-kit "Inspired by..." sentence).
    * Remove the pre-init `Bootstrap Status` bullet.
    * **If `with_ui = yes`**: include the `Visual Design System` (`./DESIGN.md`) bullet, `designs/` under `## Active Work`, the `[UI Design System & Components](./specs/ui_design_guidelines.md)` row in `## Living Specifications` (matching its `Read when touching...` column to the configured `code_paths` in `docs/specs/ui_design_guidelines.md`), and the `designs/` row in `## Directory Map`.
    * **If `with_ui = no`**: omit all four UI entries above, and set the `## Living Specifications` table body to `| *(None yet — copy \`specs/template.md\`)* | — | — | — |`.
-   * Remove the `templates/ui/` row from `## Directory Map`.
+   * Remove worked-example rows (`./specs/example_*.md` from `## Living Specifications` and `./adrs/*-example-*.md` from `## Architecture Decision Records`, setting `## Architecture Decision Records` to `| *(None yet)* | — | — |` when no project ADRs exist).
+   * Remove the `templates/ui/` row from `## Directory Map`, and remove pre-init `--clean-examples` showcase mentions when tailoring `## Local Setup & Workspace Structure`.
    * Tailor `scripts/` in `## Directory Map` and `## Local Setup & Workspace Structure` by topology:
      * **Multi-Repo**: keep `bootstrap.py` alongside `check_docs.py` and document `python3 docs/scripts/bootstrap.py` (plus exact `ln -s` fallback commands for `AGENTS.md`, `.agents`, and `DESIGN.md` if `with_ui = yes`) so future clones/worktrees can recreate root symlinks in one command.
      * **Single Monorepo**: list `check_docs.py` only under `scripts/`, and document that root symlinks (`AGENTS.md`, `.agents`, plus `DESIGN.md` if `with_ui = yes`) are tracked directly in git.
@@ -129,8 +131,9 @@ Keep every link portable (workspace-relative backticks for code paths, relative 
 Once Phases 3 and 4 are complete, remove one-time initialization scaffolding so the repository stays lean:
 
 1. Delete `docs/templates/` recursively.
-2. Delete `docs/.agents/skills/sdd-init/` recursively.
-3. **If Single Monorepo**: delete `docs/scripts/bootstrap.py` *(keep `docs/scripts/bootstrap.py` in Multi-Repo workspaces as the repeatable workspace symlink linker; always keep `docs/scripts/check_docs.py`)*.
+2. Delete worked showcase example files `docs/specs/example_*.md` and `docs/adrs/*-example-*.md` (if still present).
+3. Delete `docs/.agents/skills/sdd-init/` recursively.
+4. **If Single Monorepo**: delete `docs/scripts/bootstrap.py` *(keep `docs/scripts/bootstrap.py` in Multi-Repo workspaces as the repeatable workspace symlink linker; always keep `docs/scripts/check_docs.py`)*.
 
 ---
 
@@ -142,7 +145,7 @@ Once Phases 3 and 4 are complete, remove one-time initialization scaffolding so 
    * Configured project name, topology, and code roots.
    * UI Design Layer status (`installed` + pre-populated/draft, or `omitted`).
    * `<dir>/AGENTS.md` (or `docs/AGENTS.md` for single-package monorepos) drafted, patched, or skipped.
-   * One-time artifacts removed (`templates/`, `.agents/skills/sdd-init/`, plus `scripts/bootstrap.py` in single-monorepos).
+   * One-time artifacts removed (`templates/`, worked `example_*` spec/ADR, `.agents/skills/sdd-init/`, plus `scripts/bootstrap.py` in single-monorepos).
    * `check_docs.py` output.
    * Remind the user to **start a fresh agent session in `<ws_root>`** (or reload skills/context) before feature work so the agent drops `sdd-init`, loads `sdd-design-ui` (if installed), and reloads the tailored `AGENTS.md`.
    * Remind the user they can invoke `sdd-commit` (without a `Plan:` footer) when ready to commit the initialized workspace docs.

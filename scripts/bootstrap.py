@@ -6,7 +6,14 @@ from __future__ import annotations
 import argparse
 import os
 import pathlib
+import re
 import sys
+
+ADR_FILE_RE = re.compile(r"^\d{4}-.+\.md$")
+FENCE_RE = re.compile(r"^\s*(`{3,}|~{3,})")
+BOOTSTRAP_EXAMPLE_NOTE_RE = re.compile(r"\(Unconfigured\s*[—–-]\s*includes worked[^)]*\)")
+SPEC_PLACEHOLDER_ROW = "| *(None yet — run `sdd-init` or copy `specs/template.md`)* | — | — | — |"
+ADR_PLACEHOLDER_ROW = "| *(None yet)* | — | — |"
 
 IGNORED_SIBLING_DIRS = {
     "node_modules",
@@ -129,6 +136,115 @@ def create_relative_symlink(
     return True, False, True
 
 
+def clean_worked_examples(docs_root: pathlib.Path, *, dry_run: bool) -> None:
+    """Remove starter worked-example spec/ADR files and reset their README.md rows."""
+    specs_dir = docs_root / "specs"
+    adrs_dir = docs_root / "adrs"
+    example_specs = sorted(specs_dir.glob("example_*.md")) if specs_dir.is_dir() else []
+    example_adrs = sorted(adrs_dir.glob("*-example-*.md")) if adrs_dir.is_dir() else []
+
+    for example_path in example_specs + example_adrs:
+        rel = example_path.relative_to(docs_root)
+        if dry_run:
+            print(f"  [DRY]  remove {rel}")
+        else:
+            example_path.unlink()
+            print(f"  [CLEAN] removed {rel}")
+
+    readme_path = docs_root / "README.md"
+    readme_changed = False
+    if readme_path.is_file():
+        original = readme_path.read_text()
+        has_trailing_newline = original.endswith("\n")
+        lines = original.splitlines()
+
+        has_real_specs = specs_dir.is_dir() and any(
+            p.name != "template.md" and not p.name.startswith("example_")
+            for p in specs_dir.glob("*.md")
+        )
+        has_real_adrs = adrs_dir.is_dir() and any(
+            ADR_FILE_RE.match(p.name) and "-example-" not in p.name
+            for p in adrs_dir.glob("*.md")
+        )
+
+        # Scan outside fenced blocks first to detect existing placeholder rows.
+        fence_char = ""
+        fence_len = 0
+        non_fenced_lines: list[str] = []
+        for line in lines:
+            match = FENCE_RE.match(line)
+            if match:
+                marker = match.group(1)
+                if not fence_char:
+                    fence_char = marker[0]
+                    fence_len = len(marker)
+                    continue
+                if marker[0] == fence_char and len(marker) >= fence_len and line.strip() == marker:
+                    fence_char = ""
+                    fence_len = 0
+                    continue
+            if not fence_char:
+                non_fenced_lines.append(line)
+
+        spec_placeholder_present = any(
+            line.strip().startswith("| *(None yet") and "specs/template.md" in line
+            for line in non_fenced_lines
+        )
+        adr_placeholder_present = any(
+            line.strip() == ADR_PLACEHOLDER_ROW for line in non_fenced_lines
+        )
+
+        fence_char = ""
+        fence_len = 0
+        replaced_spec = False
+        replaced_adr = False
+        new_lines: list[str] = []
+        for line in lines:
+            match = FENCE_RE.match(line)
+            if match:
+                marker = match.group(1)
+                if not fence_char:
+                    fence_char = marker[0]
+                    fence_len = len(marker)
+                elif marker[0] == fence_char and len(marker) >= fence_len and line.strip() == marker:
+                    fence_char = ""
+                    fence_len = 0
+                new_lines.append(line)
+                continue
+
+            if not fence_char and "**Bootstrap Status**:" in line and BOOTSTRAP_EXAMPLE_NOTE_RE.search(line):
+                new_lines.append(BOOTSTRAP_EXAMPLE_NOTE_RE.sub("(Unconfigured)", line))
+                readme_changed = True
+                continue
+
+            if not fence_char and "(./specs/example_" in line and line.lstrip().startswith("|"):
+                readme_changed = True
+                if not has_real_specs and not spec_placeholder_present and not replaced_spec:
+                    new_lines.append(SPEC_PLACEHOLDER_ROW)
+                    replaced_spec = True
+                continue
+
+            if not fence_char and "(./adrs/" in line and "-example-" in line and line.lstrip().startswith("|"):
+                readme_changed = True
+                if not has_real_adrs and not adr_placeholder_present and not replaced_adr:
+                    new_lines.append(ADR_PLACEHOLDER_ROW)
+                    replaced_adr = True
+                continue
+
+            new_lines.append(line)
+
+        if readme_changed:
+            if dry_run:
+                print("  [DRY]  update README.md (clear example entries)")
+            else:
+                updated = "\n".join(new_lines) + ("\n" if has_trailing_newline else "")
+                readme_path.write_text(updated)
+                print("  [CLEAN] updated README.md (cleared example entries)")
+
+    if not example_specs and not example_adrs and not readme_changed:
+        print("  [OK]   Worked examples already clean")
+
+
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
@@ -145,6 +261,14 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--dry-run",
         action="store_true",
         help="Print planned symlink actions without modifying the filesystem.",
+    )
+    parser.add_argument(
+        "--clean-examples",
+        action="store_true",
+        help=(
+            "Remove starter worked-example spec/ADR files (specs/example_*.md, adrs/*-example-*.md) "
+            "and reset their README.md table entries."
+        ),
     )
     return parser.parse_args(argv)
 
@@ -191,6 +315,9 @@ def main(argv: list[str] | None = None) -> int:
 
     if warnings:
         print(f"Completed with {warnings} warning(s). Review above before continuing.")
+
+    if args.clean_examples:
+        clean_worked_examples(docs_root, dry_run=args.dry_run)
 
     needs_init = (docs_root / ".agents" / "skills" / "sdd-init").is_dir()
     if needs_init:
