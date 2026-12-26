@@ -7,7 +7,7 @@ code_paths:
 adrs: []
 ---
 
-<!-- Copy to specs/<domain_name>.md, fill the 4-field YAML frontmatter above (quote 4-digit ADR IDs like ["0001"]), and register it in docs/README.md. Keep focused on contracts, invariants, and state machines (~250-300 line soft cap). Never embed machine-specific file:// URIs. -->
+<!-- Copy to specs/<domain_name>.md, fill the 4-field YAML frontmatter above using your workspace's configured component root prefixes (e.g., backend/..., frontend/..., src/...), quote 4-digit ADR IDs like ["0001"], and register it in docs/README.md. Keep focused on contracts, invariants, and state machines (~250-300 line soft cap). Never embed machine-specific file:// URIs. -->
 
 # [Domain Name] Specification
 

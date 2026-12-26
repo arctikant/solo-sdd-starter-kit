@@ -6,7 +6,7 @@ code_paths:
 adrs: []
 ---
 
-> **Setup Note**: Update `code_paths` to match your frontend directories, populate the UI Component Inventory below with your actual shared primitives, and flip `status: active` once connected. For backend-only, CLI, or docs-only projects without a UI, delete `DESIGN.md` and `specs/ui_design_guidelines.md` and remove their links from `README.md`.
+> **Setup Note**: Update `code_paths` to match your frontend directories, populate the UI Component Inventory below with your actual shared primitives, and flip `status: active` once the referenced paths exist on disk.
 
 # UI Design System & Component Guidelines
 

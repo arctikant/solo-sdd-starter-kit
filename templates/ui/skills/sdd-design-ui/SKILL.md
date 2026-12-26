@@ -27,9 +27,9 @@ Before sketching or generating HTML, read:
 1. **Target Proposal**: `docs/proposals/YYYY-MM-DD_<name>.md` (if present). Match its exact `YYYY-MM-DD_<name>` stem for the output folder. *(If invoked standalone without a proposal, derive `YYYY-MM-DD_<feature_name>` using today's date.)*
 2. **Design System**: `DESIGN.md` — brand direction, supported theme(s), semantic token map, typography, geometry/elevation rules, required states, and anti-patterns. *(If `DESIGN.md` is still marked `Template (Unconfigured)`, either lock initial brand/token choices with the user first or use a clean neutral palette in `prototype.html` and list proposed tokens in `ui_spec.md`.)*
 3. **UI Component Guidelines**: `docs/specs/ui_design_guidelines.md` — UI Component Inventory and the **Reuse → Extend → Localize → Create** ladder.
-4. **Frontend Conventions**: `frontend/AGENTS.md` (if present) for framework, icon library, and component folder conventions.
+4. **Frontend Conventions**: The frontend/UI component's `AGENTS.md` (e.g., `frontend/AGENTS.md`, or root `AGENTS.md` in a single-repo app) for framework, icon library, and component folder conventions.
 5. **User Visual Inputs**: Any sketches, wireframes, or reference screenshots. Extract *spatial structure and user flow* while keeping project tokens unchanged.
-6. **Neighboring Views (if extending an existing flow)**: Read relevant existing screen/layout files in `frontend/` so navigation chrome, spacing, and terminology match the rest of the app.
+6. **Neighboring Views (if extending an existing flow)**: Read relevant existing screen/layout files in the frontend/UI codebase so navigation chrome, spacing, and terminology match the rest of the app.
 
 ---
 
@@ -41,7 +41,7 @@ Before sketching or generating HTML, read:
 * **Geometry & Elevation Preserved**:
   * Follow whatever corner-radius tiers and elevation/shadow strategy are declared in `DESIGN.md` (do not assume flat-only or specific utility classes unless `DESIGN.md` specifies them).
 * **Single Declared Icon Pack**:
-  * Every icon in the prototype must correspond 1:1 to a real icon name in the library declared in `DESIGN.md` / `frontend/AGENTS.md` (loaded via browser CDN inside `prototype.html`, or clean placeholders if none is declared yet). Never mix packs or hand-roll inline UI SVGs.
+  * Every icon in the prototype must correspond 1:1 to a real icon name in the library declared in `DESIGN.md` or the frontend `AGENTS.md` (loaded via browser CDN inside `prototype.html`, or clean placeholders if none is declared yet). Never mix packs or hand-roll inline UI SVGs.
 * **Shared Component Discipline**:
   * Every interactive control in the mockup must map cleanly onto existing shared UI primitives listed in `docs/specs/ui_design_guidelines.md` (or clearly scoped `<domain>/` composites).
 * **Realism & Visual Evidence**:

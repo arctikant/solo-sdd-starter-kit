@@ -169,6 +169,14 @@ def collect_active_markdown(docs_root: pathlib.Path) -> list[pathlib.Path]:
     return files
 
 
+def collect_template_markdown(docs_root: pathlib.Path) -> list[pathlib.Path]:
+    """Collect optional staged template markdown files under templates/."""
+    templates_dir = docs_root / "templates"
+    if not templates_dir.exists():
+        return []
+    return sorted(templates_dir.rglob("*.md"))
+
+
 def discover_sibling_dirs(ws_root: pathlib.Path, exclude_name: str) -> set[str]:
     """Return non-hidden sibling directory names under ws_root."""
     if not ws_root.is_dir():
@@ -479,8 +487,9 @@ def main(argv: list[str] | None = None) -> int:
     warnings: list[str] = []
 
     active_files = collect_active_markdown(docs_root)
+    template_files = collect_template_markdown(docs_root)
     check_ignore_file(docs_root, errors)
-    check_links_and_uris(docs_root, active_files, errors)
+    check_links_and_uris(docs_root, active_files + template_files, errors)
     check_specs(ws_root, docs_root, backtick_path_re, errors, warnings)
     check_readme_sync(docs_root, errors)
     check_active_work_layout(docs_root, errors)
@@ -495,8 +504,10 @@ def main(argv: list[str] | None = None) -> int:
         for e in errors:
             print(f"  [ERR]  {e}")
 
+    template_note = f" (+ {len(template_files)} template docs)" if template_files else ""
     summary = (
-        f"Checked {len(active_files)} active docs | Warnings: {len(warnings)} | Errors: {len(errors)}"
+        f"Checked {len(active_files)} active docs{template_note} | "
+        f"Warnings: {len(warnings)} | Errors: {len(errors)}"
     )
     if args.skip_code_paths:
         summary += " | Note: code-path filesystem check skipped (--skip-code-paths)"

@@ -2,15 +2,14 @@
 
 Central Spec-Driven Development (SDD) knowledge base covering architecture, specifications, decisions, and agent workflows across your application repositories.
 
-* **Visual Design System**: [Application Design System (`DESIGN.md`)](./DESIGN.md) *(template; symlinked at workspace root as `DESIGN.md` for UI projects)*
 * **SDD Process**: [SDD Lifecycle Workflow (`WORKFLOW.md`)](./WORKFLOW.md)
+* **Bootstrap Status**: *Template (Unconfigured)* — run `python3 docs/scripts/bootstrap.py` from your workspace root, then invoke `sdd-init` in your AI agent
 
 ---
 
 ## Active Work
 
 * **`proposals/`**: *(None)*
-* **`designs/`**: *(None)*
 * **`plans/active_plan.md`**: *(None)*
 
 ---
@@ -21,7 +20,7 @@ Router table for **Tier 1** task-scoped reading. Each spec tracks *current* arch
 
 | Spec | Domain | Read when touching... | ADRs |
 | :--- | :--- | :--- | :--- |
-| [UI Design System & Components](./specs/ui_design_guidelines.md) | `ui` | `frontend/src/` | — |
+| *(None yet — run `sdd-init` or copy `specs/template.md`)* | — | — | — |
 
 ---
 
@@ -42,38 +41,42 @@ Immutable, append-only logs capturing permanent trade-offs and *why* a design wa
 | `specs/` | `<domain_name>.md` | **Living system state** (4-field YAML frontmatter, ~250–300 line soft cap; `template.md` ignored by checks) |
 | `adrs/` | `NNNN-<name>.md` | **Immutable decision log** (created via `adrs/template.md` only when all 3 ADR criteria hold) |
 | `proposals/` | `YYYY-MM-DD_<name>.md` | **Active RFCs** for unimplemented features (deleted on `sdd-finalize`; listed in `Active Work`) |
-| `designs/` | `YYYY-MM-DD_<name>/` | **Temporary UI design bundles** (`ui_spec.md` + `prototype.html`; deleted on `sdd-finalize`) |
 | `plans/` | `active_plan.md` | **Single active execution plan** (archived to `archive/YYYY-MM/` on `sdd-finalize`) |
 | `archive/` | `YYYY-MM/YYYY-MM-DD_<name>.md` | **Cold forensics only** — excluded from default `rg`/`fd` via `.ignore` and **never** listed here. Look up deterministically from git `Plan:` footers (`docs/archive/YYYY-MM/<stem>.md`) |
 | `notes/` | Freeform `.md` | **Personal developer scratchpad** — excluded via `.ignore` unless explicitly requested |
-| `scripts/` | `check_docs.py` | **Deterministic docs hygiene check** (`python3 docs/scripts/check_docs.py`) |
+| `scripts/` | `bootstrap.py`, `check_docs.py` | **Workspace symlink linker** (`bootstrap.py`; kept for multi-repo clones, removed in single-monorepos by `sdd-init`) & **deterministic docs hygiene check** (`check_docs.py`) |
+| `templates/ui/` | Staged bundle | **Optional UI Design System bundle** (`DESIGN.md`, `ui_design_guidelines.md`, `sdd-design-ui`, `designs/`; installed or removed by `sdd-init`) |
 | `.agents/skills/` | `sdd-<name>/SKILL.md` | **Portable SDD agent skills** symlinked to workspace root (`.agents -> docs/.agents`) |
 
 ---
 
 ## Local Setup & Workspace Structure
 
-### 1. Multi-Repo ("Virtual Monorepo") Setup
+### 1. Quick Start (2 Steps)
 
-Clone your code repositories and this knowledge base side-by-side into a single parent directory:
+Clone your code repositories (Full-Stack `backend/` + `frontend/`, Backend-only `backend/`, Frontend-only `frontend/`, or place this repo at `docs/` inside a single monorepo) side-by-side with this knowledge base as `docs/`:
 
 ```bash
 mkdir my-app && cd my-app
-git clone <frontend-repo-url> frontend
-git clone <backend-repo-url> backend
+git clone <backend-repo-url> backend    # optional for frontend-only
+git clone <frontend-repo-url> frontend  # optional for backend-only
 git clone <this-repo-url> docs
 
-# In the parent directory, create symlinks for AI agents
-ln -s docs/AGENTS.md AGENTS.md
-ln -s docs/DESIGN.md DESIGN.md
-ln -s docs/.agents .agents
+# Step 1: Create universal root symlinks (AGENTS.md, .agents)
+python3 docs/scripts/bootstrap.py
 ```
 
-Start your AI coding agent from the parent directory (`my-app/`) so it sees `AGENTS.md`, `DESIGN.md`, `.agents/`, `frontend/`, `backend/`, and `docs/` together.
+*(Single monorepo tracked by one root `.git`? After cloning into `docs/`, remove the nested `docs/.git` folder — unless intentionally using a git submodule — before running `bootstrap.py` and `sdd-init` so the root repository tracks `docs/` files directly.)*
 
-*(Using a single monorepo instead? Place this folder at `docs/` in the repo root and create the same three symlinks.)*
+**Step 2**: Start your AI coding agent in the parent workspace root (`my-app/`) and prompt:
 
-*(Backend-only, CLI, or docs-only project without a UI? Omit the `DESIGN.md` symlink, delete `DESIGN.md` and `specs/ui_design_guidelines.md`, and remove their two links from the top of this `README.md`.)*
+```text
+Run sdd-init
+```
+
+`sdd-init` inspects your workspace, confirms project profile and optional UI Design Layer (`templates/ui/`), optionally drafts or patches `<repo>/AGENTS.md` and `DESIGN.md`, tailors `README.md` / `AGENTS.md` / `WORKFLOW.md`, removes one-time bootstrap scaffolding (`templates/`, `.agents/skills/sdd-init/`, and `scripts/bootstrap.py` in single-monorepos), and validates everything with `check_docs.py`.
+
+*(Manual fallback without running the script: run `ln -s docs/AGENTS.md AGENTS.md && ln -s docs/.agents .agents` in the workspace root before invoking `sdd-init`.)*
 
 ### 2. Component `<repo>/AGENTS.md` Contract
 

@@ -11,7 +11,7 @@ Use this skill for targeted bug fixes and small localized UI/copy tweaks (~1–5
 ## Scope & Escalation Guard
 
 * **In Scope**: Regressions, broken behavior, edge-case fixes, validation/error tweaks, and small localized UI or copy adjustments (~1–5 files).
-* **Hard Escalation Rule**: Stop and escalate to `sdd-propose` / `sdd-plan` (plus `sdd-design-ui` if visually complex) if discovery reveals any of the following:
+* **Hard Escalation Rule**: Stop and escalate to `sdd-propose` / `sdd-plan` (plus `sdd-design-ui` when installed if visually complex) if discovery reveals any of the following:
   * Database schema or migration changes.
   * New API endpoints or cross-cutting architectural changes.
   * New screens or multi-component UI redesigns.
@@ -20,7 +20,7 @@ Use this skill for targeted bug fixes and small localized UI/copy tweaks (~1–5
 
 1. **Scoped Context Lookup**:
    * Consult the `docs/README.md` Router Table to read **only** the 1–2 `docs/specs/*.md` and `docs/adrs/*.md` relevant to the affected domain (do **not** scan `docs/archive/` or `docs/notes/`).
-   * Read the `<repo>/AGENTS.md` (and `DESIGN.md` for UI tweaks) for every touched repository.
+   * Read the `<repo>/AGENTS.md` (and `DESIGN.md` when present for UI tweaks) for every touched repository.
 
 2. **Reproduce with a Failing Test First**:
    * For testable logic, API routes, stores, helpers, or UI regressions, write a focused failing regression test proving the bug **before** editing production code, and run it to confirm it fails for the expected reason.
@@ -34,7 +34,7 @@ Use this skill for targeted bug fixes and small localized UI/copy tweaks (~1–5
 
 4. **Inline Spec Sync (Zero Ceremony)**:
    * Do **not** create `docs/proposals/`, `docs/plans/active_plan.md`, or `docs/archive/` entries.
-   * Check `docs/README.md` and update affected `docs/specs/*.md` (or the UI Component Inventory in `docs/specs/ui_design_guidelines.md`) inline **only if** an observable invariant, API contract, error key, or UI component contract changed.
+   * Check `docs/README.md` and update affected `docs/specs/*.md` (or the UI Component Inventory in `docs/specs/ui_design_guidelines.md` when present) inline **only if** an observable invariant, API contract, error key, or UI component contract changed.
    * If any file under `docs/` was modified, run `python3 docs/scripts/check_docs.py` and resolve all errors.
 
 5. **Handoff**:

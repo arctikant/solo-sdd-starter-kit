@@ -35,12 +35,12 @@ Optional on-demand review gate between `sdd-implement` and `sdd-finalize`. Desig
      * Async/ORM hazards (lazy-load errors in async contexts, N+1 loops, transaction atomicity, stale server-defaulted timestamps after writes, deletion/detachment invariants).
      * Cache/queue partial-failure consistency, idempotency, and timeouts.
      * DB migration safety (working rollback/downgrade, nullable/default safety for existing rows, FK and query filter indexes).
-     * Any repository-specific rules declared in `backend/AGENTS.md`.
+     * Any component-specific rules declared in the backend's `AGENTS.md` (e.g., `backend/AGENTS.md`, or root `AGENTS.md` in a single-repo app).
    * **C. Frontend, Design System & State**:
      * Reactive state handling, listener/timer cleanup on unmount, stale-request race guards (e.g., `AbortController` / cancellation), double-submit / pending-state guards, portal/modal cleanup, and strict typing with zero unsafe escapes (`any`).
      * `DESIGN.md` & `docs/specs/ui_design_guidelines.md` *(when present)*: token purity (zero raw magic hexes bypassing declared tokens), contrast compliance across supported themes, geometry & elevation consistency, at most one primary CTA per surface, single declared icon pack, shared primitive reuse, complete view states, and narrow-viewport overflow safety.
      * Localization / i18n parity (when applicable): no hardcoded UI copy, matching keys/placeholders/plural slots across locales.
-     * Any repository-specific rules declared in `frontend/AGENTS.md`.
+     * Any component-specific rules declared in the frontend's `AGENTS.md` (e.g., `frontend/AGENTS.md`, or root `AGENTS.md` in a single-repo app).
    * **D. Cross-Stack API Contracts**: Parity between backend schemas, status codes, structured error keys/codes, and exposed headers vs. frontend API client types and error mapping.
    * **E. Test Signal Quality**: Over-mocked or tautological assertions, or missing critical error/boundary branches (`401`/`403`, `422`, `429`, empty/concurrent states).
 

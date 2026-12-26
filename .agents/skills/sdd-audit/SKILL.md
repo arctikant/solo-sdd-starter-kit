@@ -18,7 +18,7 @@ Use this skill to keep the SDD knowledge base aligned with the live codebase wit
    * For each living spec (skipping `template.md`, or scoping to a user-specified domain subset), inspect the directories/files listed in its YAML frontmatter `code_paths`:
      * **Routes, Schemas & Errors**: Compare documented endpoints, request/response fields, and error codes/keys against actual route, schema, and service files.
      * **Models, Enums & State Machines**: Verify table/collection names, key constraints, enum values, and transitions still match the persistence and domain code.
-     * **UI Guidelines (`docs/specs/ui_design_guidelines.md`)**: Verify the **UI Component Inventory** matches actual shared UI primitives and layout shells.
+     * **UI Guidelines (`docs/specs/ui_design_guidelines.md`, when present)**: Verify the **UI Component Inventory** matches actual shared UI primitives and layout shells.
      * **Spec Bloat (> 300 lines)**: For any spec triggering the soft line-cap warning, identify copy-pasted implementation code or superseded prose that can be condensed into contracts/invariants or split cleanly.
    * Do **not** read `docs/archive/` or `docs/notes/` during this audit.
 

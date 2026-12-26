@@ -13,7 +13,7 @@ When the user wants to brainstorm, explore a new feature, or capture requirement
 ### 1. Fact-Finding (Agent's Job)
 * **Never ask the user for facts you can look up yourself.**
 * Consult the `docs/README.md` Router Table first and read only the relevant living `docs/specs/*.md`, `docs/adrs/*.md`, and any overlapping active `docs/proposals/` (skip `docs/archive/` and `docs/notes/`).
-* Search the backend and frontend code to inspect existing models, database schemas, API routes, state stores, API clients, and UI components related to the feature before formulating questions.
+* Search the workspace code repositories to inspect existing models, database schemas, API routes, state stores, API clients, and UI components related to the feature before formulating questions.
 
 ### 2. Map the Design Tree & Work the Frontier in Rounds
 * Conceptualize the feature as a **design tree** where high-level choices branch into downstream decisions.
@@ -41,5 +41,5 @@ Once all decision branches are resolved, generate `docs/proposals/YYYY-MM-DD_<fe
 ### 5. Link & Handoff
 * Add the proposal link under `## Active Work` in `docs/README.md`.
 * Inform the user that the proposal is locked and suggest the next step based on scope:
-  * **Full UI Flow** (UI-heavy features, new screens, or complex interactions): Suggest invoking `sdd-design-ui` next to explore layout options and lock an interactive prototype + component mapping before planning.
+  * **Full UI Flow** (when `sdd-design-ui` is installed — UI-heavy features, new screens, or complex interactions): Suggest invoking `sdd-design-ui` next to explore layout options and lock an interactive prototype + component mapping before planning.
   * **Simplified Flow** (backend changes, refactors, or minor UI updates): Suggest proceeding directly to `sdd-plan`.

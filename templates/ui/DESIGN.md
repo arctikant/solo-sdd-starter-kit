@@ -1,4 +1,4 @@
-<!-- NOTE: Optional for UI projects; symlink to workspace root as `DESIGN.md -> docs/DESIGN.md`. For backend-only, CLI, or docs-only projects without a UI, delete this file and `specs/ui_design_guidelines.md`, and remove their links from `README.md`. -->
+<!-- NOTE: Installed at docs/DESIGN.md by sdd-init for UI-enabled projects and symlinked to the workspace root as DESIGN.md -> docs/DESIGN.md. -->
 # Application Design System (`DESIGN.md`)
 
 > **Status: Template (Unconfigured)** — Until customized for this project, treat the placeholders below as structural anchors. Do **not** assume or emit unconfigured token/class names in application code; inspect the existing frontend codebase or ask the user to lock initial design tokens first.

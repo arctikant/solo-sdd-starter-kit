@@ -14,7 +14,7 @@ When the user asks to plan a feature or execute a proposal from `docs/proposals/
    * Consult the `docs/README.md` Router Table to identify **only** the relevant `docs/specs/*.md` and `docs/adrs/*.md` for the affected domains (do **not** scan `docs/archive/` or `docs/notes/`).
    * Read the target proposal in `docs/proposals/`, relevant `<repo>/AGENTS.md` files, and those scoped specs/ADRs. Check `docs/designs/<plan_stem>/` (matching the proposal's `YYYY-MM-DD_<name>` stem) for an optional UI design bundle (`ui_spec.md` and `prototype.html`):
      * **Full UI Flow** (design bundle present): Also read `ui_spec.md`, `prototype.html`, `DESIGN.md`, and `docs/specs/ui_design_guidelines.md`. Translate the approved visual hierarchy, component mapping (`Reuse → Extend → Localize → Create`), icons, semantic tokens, and edge states into `## 2. Technical Design` and `## 3. Task Checklist`, and reference the design bundle in `## 1. Context & Goal`.
-     * **Simplified Flow** (no design bundle): Plan directly from the proposal and living specs.
+     * **Simplified Flow** (no design bundle): Plan directly from the proposal and living specs *(also reading `DESIGN.md` when present and touching UI)*.
 
 2. **Draft Active Plan**:
    * Before writing, check if the singleton `docs/plans/active_plan.md` already exists. If it exists (especially with unchecked `- [ ]` tasks), **stop, warn the user, and confirm** whether to finalize/archive it first via `sdd-finalize` before overwriting.

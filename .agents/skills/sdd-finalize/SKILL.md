@@ -17,7 +17,7 @@ When the user indicates that work on `docs/plans/active_plan.md` is complete and
      * **4-field YAML frontmatter**: `domain`, `status: active`, `code_paths`, and `adrs` (quote 4-digit ADR IDs, e.g., `["0001", "0002"]` or `[]`).
      * **Portable links**: Use workspace-relative backtick paths for code (e.g., `` `backend/...` ``, `` `frontend/...` ``) and relative Markdown links (`./other.md`, `../adrs/0001-...md`) for intra-`docs/` links. **Never** use `file://` URIs.
      * **Lean scaling (~250–300 line soft cap)**: Document contracts, state machines, invariants, and file pointers rather than pasting large code blocks.
-   * If any shared UI primitive or layout shell was added, renamed, or removed, update the **UI Component Inventory** table in `docs/specs/ui_design_guidelines.md`.
+   * If `docs/specs/ui_design_guidelines.md` exists and any shared UI primitive or layout shell was added, renamed, or removed, update its **UI Component Inventory** table.
    * If a new spec was created (or `code_paths` / ADRs changed), update the **Living Specifications** router table in `docs/README.md`.
 3. **Log Architecture Decisions (ADR)**:
    * Evaluate whether the completed feature introduced a decision meeting **ALL THREE** criteria:
